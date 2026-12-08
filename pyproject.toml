@@ -25,7 +25,7 @@ packages = [{ include = "autogen_team", from = "src" }]
 # DEPENDENCIES
 
 [tool.poetry.dependencies]
-python = ">=3.11,<3.13"
+python = ">=3.11.5,<3.13"
 loguru = "^0.7.2"
 matplotlib = "^3.9.0"
 mlflow = "^3.18.0"
@@ -65,6 +65,8 @@ nltk = ">=3.10.3"
 pillow = ">=13.0.0"
 protobuf = ">=5.29.6"
 python-multipart = ">=0.0.32"
+soupsieve = ">=4.0.0"
+filelock = ">=4.3.0"
 
 
 [tool.poetry.group.checks.dependencies]
