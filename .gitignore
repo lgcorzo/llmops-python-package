@@ -38,3 +38,5 @@ tmp_out.txt
 
 #graphyfy
 graphify-out/
+.code-review-graph/
+*.log
