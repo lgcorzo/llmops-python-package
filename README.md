@@ -7,6 +7,8 @@
 [![Release](https://img.shields.io/github/v/release/lgcorzo/llmops-python-package?sort=semver)](https://github.com/lgcorzo/llmops-python-package/releases)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lgcorzo/llmops-python-package)
 
+> **Origin, Attribution & Package Identity:** Originally derived from **Médéric HURIER (`Fmind`)**'s MIT-licensed [`fmind/mlops-python-package`](https://github.com/fmind/mlops-python-package) (original copyright preserved in [`LICENSE.txt`](LICENSE.txt); see [`FORK_NOTICE.md`](FORK_NOTICE.md)). The Python module and CLI retain the historical name `autogen_team` (`src/autogen_team/`) for backwards compatibility while serving as a Domain-Driven Design (DDD) LLMOps Python package. Implemented Python layers live in `src/autogen_team/{core,application,infrastructure,data_access,evaluation,models,registry}`, distinct from external Dark Gravity cluster services (`rust_CACD_autonomous_factory`, Hatchet, R2R, MinIO).
+
 **Autogen Team** has evolved from an MLOps library into a **Long-Term Agentic System** serving as the intelligence core for the **Dark Gravity CA/CD Autonomous Agent Factory**.
 
 Built upon strict **Domain-Driven Design (DDD)** standards and solid **LLMOps principles**, this Python package provides the robust architectural foundation required to orchestrate multi-agent autonomous workloads spanning long-running software development lifecycles.
@@ -32,7 +34,7 @@ Missions are managed through **Hatchet** (yielding durable state and parallel "f
 
 ## 🛡️ Dark Gravity Integration & Technological Sovereignty Policy
 
-This package operates as the **Agentic Intelligence & LLMOps Engine** within the **[Dark Gravity Autonomous CA/CD Software Factory](https://github.com/lgcorzo/rust_CACD_autonomous_factory)** ([Architecture Knowledge Base](https://notebook.google.com/notebook/116d5f03-2fb0-4fa7-bd7c-1c9849920abc)).
+This package operates as the **Agentic Intelligence & LLMOps Engine** within the **[Dark Gravity Autonomous CA/CD Software Factory](https://github.com/lgcorzo/rust_CACD_autonomous_factory)** ([Public Portal](https://lgcorzo.github.io/start-here)).
 
 ### 1. Architectural Role in Dark Gravity
 - **Agent Cognition & Tooling:** Drives the cognitive worker nodes (`agents` namespace) and the Model Context Protocol (MCP) server for multi-agent autonomous planning (`Rustant`), coding (`ZeroClaw`), and verification.
