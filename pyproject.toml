@@ -47,7 +47,7 @@ dvc = "^3.58.0"
 agent-framework-openai = { git = "https://github.com/microsoft/agent-framework.git", subdirectory = "python/packages/openai", rev = "92838b60498395142cb8b74693353163e95a0faf" }
 litellm = "^1.88.6"
 transformers = ">=5.13.0"
-pytest-asyncio = ">=1.4.0"
+pytest-asyncio = ">=1.5.0"
 textstat = "^0.7.5"
 autogenstudio = "^0.4.1.11"
 opentelemetry-instrumentation = ">=0.51b0"
