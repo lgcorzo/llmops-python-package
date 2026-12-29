@@ -62,7 +62,7 @@ This package operates as the **Agentic Intelligence & LLMOps Engine** within the
 
 ### Prerequisites
 
-- [Python >= 3.11, < 3.13](https://www.python.org/downloads/) (per `pyproject.toml`)
+- [Python >= 3.11.5, < 3.13](https://www.python.org/downloads/) (per `pyproject.toml`)
 - [Poetry >= 1.8.2](https://python-poetry.org/)
 
 ### Installation
@@ -153,6 +153,16 @@ poetry run pre-commit install
 ```
 
 ---
+
+## Limitations, Known Advisories & Maturity (`2026-12-29`)
+
+- **Implemented vs. Tested vs. Experimental:**
+  - `IMPLEMENTED` / `CI_TESTED`: Python package `src/autogen_team/` (71 `.py` files) and 44 `test_*.py` suites verified via `check.yml`.
+  - `EXPERIMENTAL` / External-service dependent: End-to-end Hatchet, Kafka, R2R/pgvector, MinIO, and LiteLLM integrations require external cluster services not bundled in this package.
+  - `PLANNED`: Firecracker MicroVM sandbox backend (cluster deployments currently use `gVisor` `runsc`).
+- **Original vs. Derived Code:** Base project structure originates from **Médéric HURIER (`Fmind`)**'s MIT-licensed [`fmind/mlops-python-package`](https://github.com/fmind/mlops-python-package) (copyright retained in [`LICENSE.txt`](LICENSE.txt); see [`FORK_NOTICE.md`](FORK_NOTICE.md)). Agentic workflows, MCP server, Hatchet/Kafka/MinIO adapters, and DDD bounded contexts under `src/autogen_team/` are downstream additions maintained by `@lgcorzo`.
+- **Open Security Advisories:** As of `2026-12-29`, 7 Dependabot alerts are open, including `1` critical and `2` high alerts for **`orjson`** in `poetry.lock` (`patched: None` upstream). These are left unsuppressed pending an upstream fix.
+- **No third-party certification:** No external security or compliance certification is claimed.
 
 ## Project Structure Map
 
