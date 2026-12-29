@@ -78,7 +78,7 @@ jobs:
           branch: ${{ env.SYNC_CHANGES_REPO_NAME }}
 
       - name: Create pull-request
-        uses: repo-sync/pull-request@v2.10.1
+        uses: repo-sync/pull-request@v2.12.1
         with:
           source_branch: ${{ env.SYNC_CHANGES_REPO_NAME }}
           destination_branch: ${{ github.event.repository.default_branch }}
