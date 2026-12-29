@@ -5,11 +5,11 @@
 [project]
 name = "autogen_team"
 version = "2.1.0"
-description = "Predict the number of autogen_team available."
-authors = [{name = "Admin", email = "admin@example.com"}]
+description = "Domain-driven LLMOps and agentic workflow Python package (derived from fmind/mlops-python-package)."
+authors = [{name = "Luis Galo Corzo (lgcorzo)"}]
 license = "MIT"
 readme = "README.md"
-keywords = ["mlops", "python", "package"]
+keywords = ["llmops", "mlops", "python", "package"]
 dynamic = ["dependencies", "requires-python"]
 
 [project.urls]
