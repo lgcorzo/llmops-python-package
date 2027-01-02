@@ -1,5 +1,7 @@
 # LLMOps Python Package
 
+> **Documentation surfaces:** `wiki/` is the canonical documentation source (mirrored one-way to GitHub Wiki); `openwiki/` is on-demand AST module reference; `docs/audit/` holds immutable audit records.
+
 Welcome to the LLMOps Python Package wiki. This package provides tools and utilities for LLM Operations, structured using **Domain-Driven Design (DDD)** principles.
 
 ## LLMOps Lifecycle Documentation
