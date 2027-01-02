@@ -9,18 +9,17 @@ import shutil
 import tempfile
 import typing as T
 
-from loguru import logger
-
 import litellm
+from loguru import logger
 
 from autogen_team.core.security import safe_join
 from autogen_team.infrastructure.services.mcp_service import MCPService
 
 
 async def execute_code(
-    task: T.Dict[str, T.Any],
+    task: dict[str, T.Any],
     workspace_path: str,
-) -> T.Dict[str, T.Any]:
+) -> dict[str, T.Any]:
     """Generate code changes for a task and validate in sandbox.
 
     Args:
@@ -50,7 +49,7 @@ async def execute_code(
             }
 
     # Gather workspace context (list of Python files)
-    py_files: T.List[str] = []
+    py_files: list[str] = []
     for root, _dirs, files in os.walk(workspace_path):
         for filename in files:
             if filename.endswith(".py"):
@@ -79,7 +78,7 @@ async def execute_code(
             response_format={"type": "json_object"},
             temperature=0.1,
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         logger.exception(f"LiteLLM error in execute_code: {e}")
         return {
             "files_changed": [],
@@ -102,7 +101,7 @@ async def execute_code(
 
     # Validate in sandbox
     sandbox_dir = tempfile.mkdtemp(prefix="mcp_sandbox_")
-    validation_errors: T.List[str] = []
+    validation_errors: list[str] = []
 
     try:
         # Copy workspace structure for validation
@@ -125,7 +124,7 @@ async def execute_code(
 
                 os.makedirs(os.path.dirname(full_path), exist_ok=True)
 
-                with open(full_path, "w") as f:
+                with open(full_path, "w") as f:  # noqa: ASYNC230
                     f.write(file_content)
             except OSError:
                 validation_errors.append(

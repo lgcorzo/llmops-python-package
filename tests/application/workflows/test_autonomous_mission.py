@@ -1,14 +1,16 @@
-import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+
 from autogen_team.application.workflows.autonomous_mission import (
     MissionInput,
-    TaskInput,
     MissionOutput,
-    execute_coding_task,
-    plan,
-    fan_out_tasks,
+    TaskInput,
     aggregate_and_review,
     document_mission,
+    execute_coding_task,
+    fan_out_tasks,
+    plan,
 )
 
 

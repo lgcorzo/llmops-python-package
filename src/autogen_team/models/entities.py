@@ -7,8 +7,8 @@ import asyncio
 import json
 import os
 import typing as T
-from datetime import datetime, timezone
-from typing import Any, Dict, Optional
+from datetime import UTC, datetime
+from typing import Any
 
 import pandas as pd
 import pydantic as pdt
@@ -66,8 +66,18 @@ class Model(
             setattr(self, key, value)
         return self
 
+    def __sklearn_tags__(self) -> T.Any:
+        """Get the model tags for scikit-learn.
+
+        Returns:
+            T.Any: model tags.
+        """
+        from sklearn.base import BaseEstimator
+
+        return BaseEstimator().__sklearn_tags__()
+
     @abc.abstractmethod
-    def load_context(self, model_config: Dict[str, Any]) -> None:
+    def load_context(self, model_config: dict[str, Any]) -> None:
         """
         Load the model from the specified artifacts directory.
         """
@@ -138,18 +148,18 @@ class BaselineAutogenModel(Model):
     """
 
     KIND: T.Literal["BaselineAutogenModel"] = "BaselineAutogenModel"
-    model_config_path: Optional[str] = Field(default=None)
-    model_config_data: Optional[Dict[str, Any]] = Field(default=None)
-    _model_client: Optional[Any] = PrivateAttr(default=None)
-    max_tokens: Optional[int] = Field(default=320000)
-    temperature: Optional[float] = Field(default=0.5)
+    model_config_path: str | None = Field(default=None)
+    model_config_data: dict[str, Any] | None = Field(default=None)
+    _model_client: Any | None = PrivateAttr(default=None)
+    max_tokens: int | None = Field(default=320000)
+    temperature: float | None = Field(default=0.5)
 
     def __init__(
         self,
-        model_config_path: Optional[str] = None,
-        model_config_data: Optional[Dict[str, Any]] = None,
-        max_tokens: Optional[int] = 320000,
-        temperature: Optional[float] = 0.5,
+        model_config_path: str | None = None,
+        model_config_data: dict[str, Any] | None = None,
+        max_tokens: int | None = 320000,
+        temperature: float | None = 0.5,
         **data: Any,
     ) -> None:
         super().__init__(  # type: ignore[call-arg]
@@ -165,7 +175,7 @@ class BaselineAutogenModel(Model):
         self.max_tokens = max_tokens
         self.temperature = temperature
 
-    def load_context_path(self, model_config_path: Optional[str] = None) -> None:
+    def load_context_path(self, model_config_path: str | None = None) -> None:
         """
         Load the model from the specified artifacts directory.
         """
@@ -184,7 +194,7 @@ class BaselineAutogenModel(Model):
         # Load the model
         self.load_context(model_config)
 
-    def load_context(self, model_config: Dict[str, Any]) -> None:
+    def load_context(self, model_config: dict[str, Any]) -> None:
         """
         Load the model from the specified artifacts directory.
         https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/migration-guide.html#assistant-agent
@@ -250,24 +260,11 @@ class BaselineAutogenModel(Model):
             else:
                 raise RuntimeError("Model client is not initialized and no config available.")
 
-        try:
-            # Create the message using agent_framework ChatMessage
-            message = ChatMessage(role="user", contents=content)
+        # Create the message using agent_framework ChatMessage
+        message = ChatMessage(role="user", contents=content)
 
-            # Use get_response instead of create
-            response: ChatResponse = await self._model_client.get_response(messages=[message])
-
-        except Exception as e:
-            # Create a dummy response for error
-            # Note: ChatResponse init args might differ, putting rudimentary error handling
-            # Assuming ChatResponse has messages or content?
-            # agent_framework ChatResponse usually has 'messages' list of ChatMessage
-            # I will create a dummy ChatResponse if possible, or re-raise
-            # For now, let's just log and return a basic structure or raise
-            raise e
-            # response = ChatResponse(
-            #     content=f"Error: {e}", call_id="", finish_reason="error", usage={}, cached=False
-            # )
+        # Use get_response instead of create
+        response: ChatResponse = await self._model_client.get_response(messages=[message])
 
         return response
 
@@ -299,7 +296,7 @@ class BaselineAutogenModel(Model):
                         "response": content_str,  # Getting the response content
                         "metadata": {
                             "timestamp": datetime.now(
-                                timezone.utc
+                                UTC
                             ).isoformat(),  # Current time in ISO-8601 format
                             "model_version": "v1.0.0",
                             "terminated": response.finish_reason is not None,
@@ -373,7 +370,7 @@ class BaselineAutogenModel(Model):
         # Return the DataFrame as a SHAPValues type. Note that schemas.SHAPValues is defined as a type alias.
         return schemas.SHAPValues(explanation_df)
 
-    def __getstate__(self) -> Dict[str, Any]:
+    def __getstate__(self) -> dict[str, Any]:
         """Custom getstate to exclude unpicklable model client while preserving Pydantic state."""
         state = self.__dict__.copy()
         # Include internal attributes that Pydantic uses for its internal state
@@ -386,7 +383,7 @@ class BaselineAutogenModel(Model):
                 state[attr] = val
         return state
 
-    def __setstate__(self, state: Dict[str, Any]) -> None:
+    def __setstate__(self, state: dict[str, Any]) -> None:
         """Custom setstate to restore the model state including Pydantic internal state."""
         # Restore internal attributes first
         for attr in ["__pydantic_fields_set__", "__pydantic_extra__", "__pydantic_private__"]:
@@ -394,7 +391,7 @@ class BaselineAutogenModel(Model):
                 val = state.pop(attr)
                 try:
                     setattr(self, attr, val)
-                except Exception:
+                except Exception:  # noqa: BLE001
                     # Fallback if setattr fails for some reason
                     object.__setattr__(self, attr, val)
 

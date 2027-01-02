@@ -7,7 +7,10 @@ Uses the Hatchet V1 SDK with ``aio_run_many`` for true parallel
 child-workflow fan-out instead of sequential task execution.
 """
 
-from typing import Any, Dict, List
+from typing import Any
+
+from hatchet_sdk import Context
+from pydantic import BaseModel
 
 from autogen_team.application.agents.coder_agent import CoderAgent
 from autogen_team.application.agents.documentation_agent import DocumentationAgent
@@ -15,8 +18,6 @@ from autogen_team.application.agents.planner_agent import PlannerAgent
 from autogen_team.application.agents.reviewer_agent import ReviewerAgent
 from autogen_team.application.agents.tester_agent import TesterAgent
 from autogen_team.infrastructure.services.hatchet_service import HatchetService
-from hatchet_sdk import Context
-from pydantic import BaseModel
 
 # ---------------------------------------------------------------------------
 # Hatchet client
@@ -41,7 +42,7 @@ class TaskInput(BaseModel):
 
     task_id: str
     description: str
-    relevant_files: List[str] = []
+    relevant_files: list[str] = []
     constraints: str | None = None
 
 
@@ -63,7 +64,7 @@ develop_task_workflow = hatchet.workflow(
 
 
 @develop_task_workflow.task(execution_timeout="15m")
-async def execute_coding_task(task_input: TaskInput, context: Context) -> Dict[str, Any]:
+async def execute_coding_task(task_input: TaskInput, context: Context) -> dict[str, Any]:
     """Run the Coder Agent on a single task inside a child workflow."""
     context.log(f"Child workflow: executing task {task_input.task_id}")
 
@@ -90,7 +91,7 @@ autonomous_mission_workflow = hatchet.workflow(
 
 
 @autonomous_mission_workflow.task(execution_timeout="5m")
-async def plan(mission_input: MissionInput, context: Context) -> Dict[str, Any]:
+async def plan(mission_input: MissionInput, context: Context) -> dict[str, Any]:
     """Step 1: Planner Agent analyses the goal and creates a task DAG."""
     context.log(f"Planning mission: {mission_input.goal}")
 
@@ -103,7 +104,7 @@ async def plan(mission_input: MissionInput, context: Context) -> Dict[str, Any]:
 
 
 @autonomous_mission_workflow.task(parents=[plan], execution_timeout="30m")
-async def fan_out_tasks(mission_input: MissionInput, context: Context) -> Dict[str, Any]:
+async def fan_out_tasks(mission_input: MissionInput, context: Context) -> dict[str, Any]:
     """Step 2: Spawn parallel child workflows for each coding task.
 
     Uses ``develop_task_workflow.aio_run_many`` for true parallel

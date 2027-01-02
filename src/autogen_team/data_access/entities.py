@@ -1,7 +1,6 @@
 """Data Access Domain Entities."""
 
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -11,4 +10,4 @@ class DatasetDescriptor:
     name: str
     path: str
     format: str  # "parquet", "json", "csv"
-    columns: Optional[list[str]] = None
+    columns: list[str] | None = None

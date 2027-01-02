@@ -1,6 +1,7 @@
 """Tests for Hatchet Orchestration."""
 
 import pytest_mock as pm
+
 from autogen_team.infrastructure.orchestration.hatchet_workflows import run_inference
 
 
@@ -23,11 +24,11 @@ def test_inference_workflow_step(mocker: pm.MockerFixture) -> None:
 
     # when
     import asyncio
-    from typing import Any, Dict, cast
+    from typing import Any, cast
 
     # The Task object is not callable, we need to call the underlying function
     # In the refactored hatchet_workflows, run_inference is the decorated Task.
-    result: Dict[str, Any] = asyncio.run(cast(Any, run_inference.fn)(None, mock_context))
+    result: dict[str, Any] = asyncio.run(cast(Any, run_inference.fn)(None, mock_context))
 
     # then
     assert result["status"] == "completed"

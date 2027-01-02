@@ -7,11 +7,11 @@ from .mcp_service import MCPService
 from .mlflow_service import MlflowService
 
 __all__ = [
-    "Service",
-    "LoggerService",
-    "PropagateHandler",
     "AlertsService",
-    "MlflowService",
     "HatchetService",
+    "LoggerService",
     "MCPService",
+    "MlflowService",
+    "PropagateHandler",
+    "Service",
 ]

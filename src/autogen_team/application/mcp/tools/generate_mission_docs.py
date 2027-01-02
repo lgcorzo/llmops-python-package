@@ -5,16 +5,15 @@ from __future__ import annotations
 import json
 import typing as T
 
-from loguru import logger
-
 import litellm
+from loguru import logger
 
 from autogen_team.infrastructure.services.mcp_service import MCPService
 
 
 async def generate_mission_docs(
-    mission_id: str, mission_context: T.Dict[str, T.Any]
-) -> T.Dict[str, T.Any]:
+    mission_id: str, mission_context: dict[str, T.Any]
+) -> dict[str, T.Any]:
     """Generate Mermaid diagrams and documentation for a mission.
 
     Args:
@@ -53,7 +52,7 @@ async def generate_mission_docs(
             temperature=0.2,
             timeout=120.0,
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         logger.exception(f"LiteLLM error in generate_mission_docs: {e}")
         return {
             "mission_id": mission_id,
@@ -78,4 +77,4 @@ async def generate_mission_docs(
     if "summary" not in docs:
         docs["summary"] = "No summary generated."
 
-    return T.cast(T.Dict[str, T.Any], docs)
+    return T.cast(dict[str, T.Any], docs)

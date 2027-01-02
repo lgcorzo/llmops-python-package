@@ -7,7 +7,7 @@ import abc
 import json
 import os
 import typing as T
-from typing import Any, Dict
+from typing import Any
 
 import mlflow
 import mlflow.entities
@@ -24,9 +24,9 @@ from autogen_team.models import entities as models
 # %% TYPES
 
 # Results of model registry operations
-Info: T.TypeAlias = mlflow.models.model.ModelInfo
-Alias: T.TypeAlias = mlflow.entities.model_registry.ModelVersion
-Version: T.TypeAlias = mlflow.entities.model_registry.ModelVersion
+type Info = mlflow.models.model.ModelInfo
+type Alias = mlflow.entities.model_registry.ModelVersion
+type Version = mlflow.entities.model_registry.ModelVersion
 
 # %% HELPERS
 
@@ -138,7 +138,8 @@ class CustomSaver(Saver):
             """
             model_file_path = context.artifacts["config_file"]
             # Define the configuration
-            model_config = json.load(open(model_file_path, "r", encoding="utf-8"))
+            with open(model_file_path, encoding="utf-8") as f:
+                model_config = json.load(f)
             # Load the model
             self.model.load_context(model_config)
 
@@ -181,7 +182,7 @@ class CustomSaver(Saver):
                 input_example=input_example,
             )
             return model_info
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"Failed to log model to MLflow (likely S3 auth issue): {e}")
             # Return a dummy info or re-raise if strictly needed, but for now we proceed with local file
             from mlflow.models.model import ModelInfo
@@ -217,7 +218,7 @@ class Loader(abc.ABC, pdt.BaseModel, strict=True, frozen=True, extra="forbid"):
         """Adapt any model for the project inference."""
 
         @abc.abstractmethod
-        def load_context(self, model_config: Dict[str, Any]) -> None:
+        def load_context(self, model_config: dict[str, Any]) -> None:
             """
             Load the model from the specified artifacts directory.
             """
@@ -264,7 +265,7 @@ class CustomLoader(Loader):
             """
             self.model = model
 
-        def load_context(self, model_config: Dict[str, Any]) -> None:
+        def load_context(self, model_config: dict[str, Any]) -> None:
             """
             Load the model from the specified artifacts directory.
             """

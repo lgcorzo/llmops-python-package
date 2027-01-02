@@ -26,7 +26,7 @@ class SandboxBackend(abc.ABC):
         self,
         workspace_dir: str,
         timeout: int = 300,
-    ) -> T.Dict[str, T.Any]:
+    ) -> dict[str, T.Any]:
         """Run tests in the sandbox.
 
         Args:
@@ -45,7 +45,7 @@ class SubprocessSandbox(SandboxBackend):
         self,
         workspace_dir: str,
         timeout: int = 300,
-    ) -> T.Dict[str, T.Any]:
+    ) -> dict[str, T.Any]:
         """Run pytest via subprocess in the given workspace.
 
         Args:
@@ -62,6 +62,7 @@ class SubprocessSandbox(SandboxBackend):
                 capture_output=True,
                 text=True,
                 timeout=timeout,
+                check=False,
             )
 
             passed = result.returncode == 0
@@ -81,7 +82,7 @@ class SubprocessSandbox(SandboxBackend):
                 "details": "Process killed due to timeout.",
                 "exit_code": -1,
             }
-        except Exception:
+        except Exception:  # noqa: BLE001
             logger.exception("Test execution error")
             return {
                 "passed": False,
@@ -103,13 +104,13 @@ class FirecrackerSandbox(SandboxBackend):
         self,
         workspace_dir: str,
         timeout: int = 300,
-    ) -> T.Dict[str, T.Any]:
+    ) -> dict[str, T.Any]:
         """Note: This is a synchronous wrapper for the async service.
         In a real scenario, the tool should be async.
         """
         import asyncio
 
-        async def _run() -> T.Dict[str, T.Any]:
+        async def _run() -> dict[str, T.Any]:
             sandbox_id = await self.service.create_sandbox()
             try:
                 # Note: In a production environment, we would also sync files to the sandbox
@@ -121,7 +122,7 @@ class FirecrackerSandbox(SandboxBackend):
                     "details": result.stdout + result.stderr,
                     "exit_code": result.exit_code,
                 }
-            except Exception:
+            except Exception:  # noqa: BLE001
                 logger.exception("Sandbox error")
                 return {
                     "passed": False,
@@ -140,12 +141,12 @@ class FirecrackerSandbox(SandboxBackend):
                 # This is tricky in sync tools, better if the whole tool becomes async
                 # For this implementation, we assume the tool will be called correctly.
                 return T.cast(
-                    "T.Dict[str, T.Any]",
+                    "dict[str, T.Any]",
                     asyncio.run_coroutine_threadsafe(_run(), loop).result(timeout=timeout),
                 )
             else:
                 return loop.run_until_complete(_run())
-        except Exception:
+        except Exception:  # noqa: BLE001
             logger.exception("Async execution failed in sandbox")
             return {
                 "passed": False,
@@ -160,11 +161,11 @@ _default_sandbox: SandboxBackend = SubprocessSandbox()
 
 
 async def run_tests(
-    changes: T.Dict[str, T.Any],
+    changes: dict[str, T.Any],
     workspace_path: str = "",
     timeout: int = 300,
     sandbox: SandboxBackend | None = None,
-) -> T.Dict[str, T.Any]:
+) -> dict[str, T.Any]:
     """Run pytest against code changes in an isolated sandbox.
 
     Args:
@@ -226,7 +227,7 @@ async def run_tests(
                         continue
 
                     os.makedirs(os.path.dirname(full_path), exist_ok=True)
-                    with open(full_path, "w") as f:
+                    with open(full_path, "w") as f:  # noqa: ASYNC230
                         f.write(content)
                 except OSError:
                     return {
@@ -249,4 +250,4 @@ async def run_tests(
     finally:
         shutil.rmtree(sandbox_dir, ignore_errors=True)
 
-    return T.cast(T.Dict[str, T.Any], result)
+    return T.cast(dict[str, T.Any], result)

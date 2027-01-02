@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import typing as T
 
-from loguru import logger
-
 import httpx
+from loguru import logger
 
 from autogen_team.infrastructure.io.osvariables import Env
 
@@ -14,7 +13,7 @@ from autogen_team.infrastructure.io.osvariables import Env
 async def retrieve_context(
     query: str,
     collection_name: str = "default",
-) -> T.Dict[str, T.Any]:
+) -> dict[str, T.Any]:
     """Query R2R RAG system for relevant codebase patterns via semantic search.
 
     Args:

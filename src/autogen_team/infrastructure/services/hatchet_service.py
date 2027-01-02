@@ -45,7 +45,7 @@ class HatchetService(Service):
             try:
                 self._client = Hatchet(debug=True)
                 return
-            except Exception:  # nosec
+            except Exception:  # noqa: BLE001, S110  # nosec
                 pass
 
         # Fallback for local development or tests

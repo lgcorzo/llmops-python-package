@@ -12,22 +12,22 @@ from .utils import (
 )
 
 __all__ = [
-    # Services
-    "Service",
-    "LoggerService",
     "AlertsService",
-    "MlflowService",
     # IO
     "Env",
-    "parse_file",
-    "parse_string",
-    "merge_configs",
-    "to_object",
+    "GridCVSearcher",
+    "InferSigner",
+    "LoggerService",
+    "MlflowService",
+    "Searcher",
+    # Services
+    "Service",
     # Utils
     "Signer",
-    "InferSigner",
     "Splitter",
     "TrainTestSplitter",
-    "Searcher",
-    "GridCVSearcher",
+    "merge_configs",
+    "parse_file",
+    "parse_string",
+    "to_object",
 ]

@@ -9,7 +9,7 @@ from __future__ import annotations
 import abc
 import typing as T
 from difflib import SequenceMatcher
-from typing import Optional, cast
+from typing import cast
 
 import mlflow
 import pandas as pd
@@ -20,9 +20,9 @@ from autogen_team.core import schemas
 from autogen_team.models import entities as models
 
 # %% TYPINGS
-MlflowMetric: T.TypeAlias = MetricValue
-MlflowThreshold: T.TypeAlias = mlflow.models.MetricThreshold
-MlflowModelValidationFailedException: T.TypeAlias = (
+type MlflowMetric = MetricValue
+type MlflowThreshold = mlflow.models.MetricThreshold
+MlflowModelValidationFailedException: T.TypeAlias = (  # noqa: UP040
     mlflow.models.evaluation.validation.ModelValidationFailedException
 )
 
@@ -99,7 +99,7 @@ class Metric(abc.ABC, pdt.BaseModel, strict=True, frozen=True, extra="forbid"):
 
             sign = 1 if self.greater_is_better else -1  # reverse the effect
             score = self.score(targets=score_targets, outputs=score_outputs)
-            return MlflowMetric(aggregate_results={self.name: score * sign})
+            return MetricValue(aggregate_results={self.name: score * sign})
 
         return cast(
             MlflowMetric,
@@ -119,7 +119,7 @@ class AutogenMetric(Metric):
 
     KIND: T.Literal["AutogenMetric"] = "AutogenMetric"
     metric_type: T.Literal["exact_match", "similarity", "length_ratio"] = "similarity"
-    similarity_threshold: Optional[float] = 0.7
+    similarity_threshold: float | None = 0.7
 
     def score(self, targets: pd.DataFrame, outputs: pd.DataFrame) -> float:
         # Extract text responses from targets and outputs
@@ -184,7 +184,7 @@ class AutogenConversationMetric(Metric):
 
 
 MetricKind = AutogenMetric | AutogenConversationMetric
-MetricsKind: T.TypeAlias = list[T.Annotated[MetricKind, pdt.Field(discriminator="KIND")]]
+type MetricsKind = list[T.Annotated[MetricKind, pdt.Field(discriminator="KIND")]]
 
 
 # %% THRESHOLDS

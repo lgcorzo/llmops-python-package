@@ -25,12 +25,12 @@ JobKind = (
 # %% EXPORTS
 
 __all__ = [
-    "TuningJob",
-    "TrainingJob",
-    "PromotionJob",
-    "InferenceJob",
     "EvaluationsJob",
     "ExplanationsJob",
     "HatchetInferenceJob",
+    "InferenceJob",
     "JobKind",
+    "PromotionJob",
+    "TrainingJob",
+    "TuningJob",
 ]

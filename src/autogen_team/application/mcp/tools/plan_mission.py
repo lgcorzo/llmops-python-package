@@ -5,14 +5,13 @@ from __future__ import annotations
 import json
 import typing as T
 
-from loguru import logger
-
 import litellm
+from loguru import logger
 
 from autogen_team.infrastructure.services.mcp_service import MCPService
 
 
-async def plan_mission(goal: str) -> T.Dict[str, T.Any]:
+async def plan_mission(goal: str) -> dict[str, T.Any]:
     """Decompose a high-level goal into a task DAG.
 
     Args:
@@ -40,7 +39,7 @@ async def plan_mission(goal: str) -> T.Dict[str, T.Any]:
             temperature=0.2,
             timeout=120.0,
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         logger.exception(f"LiteLLM error in plan_mission: {e}")
         return {
             "goal": goal,
@@ -65,4 +64,4 @@ async def plan_mission(goal: str) -> T.Dict[str, T.Any]:
     if "goal" not in dag:
         dag["goal"] = goal
 
-    return T.cast(T.Dict[str, T.Any], dag)
+    return T.cast(dict[str, T.Any], dag)

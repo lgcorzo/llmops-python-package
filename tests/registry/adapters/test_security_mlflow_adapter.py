@@ -4,10 +4,11 @@ import os
 import pickle
 import typing as T
 import unittest
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pandas as pd
+
 from autogen_team.core import schemas
 from autogen_team.models import entities as models
 from autogen_team.registry.adapters.mlflow_adapter import CustomSaver
@@ -18,9 +19,8 @@ class DummyModel(models.Model):
 
     KIND: str = "DummyModel"
 
-    def load_context(self, model_config: Dict[str, Any]) -> None:
+    def load_context(self, model_config: dict[str, Any]) -> None:
         """Load the model context."""
-        pass
 
     def fit(self, inputs: schemas.Inputs, targets: schemas.Targets) -> T.Self:
         """Fit the model."""
@@ -53,7 +53,7 @@ def test_mlflow_adapter_no_secret_leak() -> None:
 
     # Check if API key is present in attributes
     if hasattr(adapter, "model_config"):
-        config = getattr(adapter, "model_config")
+        config = adapter.model_config
         if isinstance(config, dict) and "config" in config:
             api_key = config["config"].get("api_key")
             assert api_key != secret_key, "API Key leaked in adapter.model_config"

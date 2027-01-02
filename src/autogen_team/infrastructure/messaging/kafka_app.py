@@ -7,7 +7,8 @@ import signal
 import sys
 import threading
 import time
-from typing import Any, Callable, Dict, Optional
+from collections.abc import Callable
+from typing import Any
 
 import pandas as pd
 import uvicorn
@@ -23,16 +24,16 @@ from autogen_team.registry.adapters.mlflow_adapter import CustomLoader
 
 sys.modules["autogen_team.io"] = autogen_team.infrastructure.io
 # Create synthetic module for legacy registries
-import types  # noqa: E402
+import types
 
-import autogen_team.registry  # noqa: E402
+import autogen_team.registry
 
 legacy_registries = types.ModuleType("autogen_team.io.registries")
-from autogen_team.registry.adapters.mlflow_adapter import CustomSaver  # noqa: E402
+from autogen_team.registry.adapters.mlflow_adapter import CustomSaver
 
 legacy_registries.CustomSaver = CustomSaver
 sys.modules["autogen_team.io.registries"] = legacy_registries
-import autogen_team.models  # noqa: E402
+import autogen_team.models
 
 sys.modules["autogen_team.core.models"] = autogen_team.models
 
@@ -45,7 +46,7 @@ DEFAULT_AUTO_OFFSET_RESET = os.getenv("DEFAULT_AUTO_OFFSET_RESET", "earliest")
 DEFAULT_INPUT_TOPIC = os.getenv("DEFAULT_INPUT_TOPIC", "llm_input_topic")
 DEFAULT_OUTPUT_TOPIC = os.getenv("DEFAULT_OUTPUT_TOPIC", "llm_output_topic")
 DEFAULT_FASTAPI_HOST = os.getenv("DEFAULT_FASTAPI_HOST", "127.0.0.1")
-DEFAULT_FASTAPI_PORT = int(os.getenv("DEFAULT_FASTAPI_PORT", 8100))
+DEFAULT_FASTAPI_PORT = int(os.getenv("DEFAULT_FASTAPI_PORT", "8100"))
 LOGGING_FORMAT = "%(asctime)s - %(levelname)s - %(message)s"
 
 
@@ -69,7 +70,7 @@ app: FastAPI = FastAPI(
 class PredictionRequest(BaseModel):
     """Request model for prediction."""
 
-    input_data: Dict[str, Any] = {"input": ["text 1", "text 2"]}
+    input_data: dict[str, Any] = {"input": ["text 1", "text 2"]}
 
     def validate_model(self) -> DataFrameBase[InputsSchema]:
         """Validates the input data against InputsSchema."""
@@ -79,7 +80,7 @@ class PredictionRequest(BaseModel):
 class PredictionResponse(BaseModel):
     """Response model for prediction."""
 
-    result: Dict[str, Any] = {"inference": [0.0], "quality": 0.0, "error": ""}
+    result: dict[str, Any] = {"inference": [0.0], "quality": 0.0, "error": ""}
 
 
 # Core Service Class
@@ -89,8 +90,8 @@ class FastAPIKafkaService:
     def __init__(
         self,
         prediction_callback: Callable[[PredictionRequest], PredictionResponse],
-        producer_config: Dict[str, Any],
-        consumer_config: Dict[str, Any],
+        producer_config: dict[str, Any],
+        consumer_config: dict[str, Any],
         input_topic: str,
         output_topic: str,
     ):
@@ -104,7 +105,7 @@ class FastAPIKafkaService:
         self.producer: Producer | None = None
         self.consumer: Consumer | None = None
 
-    def delivery_report(self, err: Optional[KafkaError], msg: Any) -> None:
+    def delivery_report(self, err: KafkaError | None, msg: Any) -> None:
         """Called once for each message produced to indicate delivery result."""
         if err is not None:
             logger.error(f"Message delivery failed: {err}")
@@ -145,7 +146,7 @@ class FastAPIKafkaService:
         """Run the FastAPI server."""
         try:
             uvicorn.run(app, host=DEFAULT_FASTAPI_HOST, port=DEFAULT_FASTAPI_PORT, log_level="info")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             logger.error(f"Server error: {e}")
 
     def _consume_messages(self) -> None:
@@ -185,11 +186,11 @@ class FastAPIKafkaService:
         """Process a valid Kafka message."""
         predictionresponse: PredictionResponse = PredictionResponse()
         try:
-            kafka_msg: Dict[str, Any] = json.loads(msg.value().decode("utf-8"))
+            kafka_msg: dict[str, Any] = json.loads(msg.value().decode("utf-8"))
             input_obj: PredictionRequest = PredictionRequest()
             input_obj.input_data = kafka_msg["input_data"]
             logger.info("kafka Received input message")
-            prediction_result: Dict[str, Any] = self.prediction_callback(input_obj).result
+            prediction_result: dict[str, Any] = self.prediction_callback(input_obj).result
         except json.JSONDecodeError as e:
             error_log = f"Failed to decode JSON message: {e}."
             logger.error(error_log)
@@ -239,7 +240,7 @@ fastapi_kafka_service: FastAPIKafkaService
 
 
 @app.get("/health", summary="Health Check", tags=["System"])
-async def health_check() -> Dict[str, str]:
+async def health_check() -> dict[str, str]:
     """Simple health check endpoint to verify that the service is running."""
     return {"status": "healthy"}
 
@@ -288,7 +289,7 @@ def main() -> None:
 
             predictionresponse.result["quality"] = 1
             predictionresponse.result["error"] = None
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             logger.error(f"Prediction error: {e}")
             predictionresponse.result["inference"] = 0
             predictionresponse.result["quality"] = 0

@@ -1,8 +1,9 @@
 from typing import Any
 
+from hatchet_sdk import Context
+
 from autogen_team.application.jobs import inference
 from autogen_team.infrastructure.services import HatchetService
-from hatchet_sdk import Context
 
 hatchet = HatchetService().client
 

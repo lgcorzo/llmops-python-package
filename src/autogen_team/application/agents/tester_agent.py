@@ -1,4 +1,4 @@
-from typing import Any, Dict, cast
+from typing import Any, cast
 
 from autogen_team.infrastructure.client.mcp_client import MCPClient
 
@@ -12,12 +12,12 @@ class TesterAgent:
     def __init__(self) -> None:
         self.client = MCPClient()
 
-    async def run_tests(self) -> Dict[str, Any]:
+    async def run_tests(self) -> dict[str, Any]:
         print("[TesterAgent] Running tests...")
 
         try:
             await self.client.connect()
             result = await self.client.call_tool("run_tests", {})
-            return cast(Dict[str, Any], result)
+            return cast(dict[str, Any], result)
         finally:
             await self.client.disconnect()

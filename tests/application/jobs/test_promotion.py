@@ -3,6 +3,7 @@
 import _pytest.capture as pc
 import mlflow
 import pytest
+
 from autogen_team.application import jobs
 from autogen_team.infrastructure import services
 from autogen_team.registry.adapters import mlflow_adapter as registries
@@ -60,14 +61,14 @@ def test_promotion_job(
     assert str(out["version"]) == str(model_version.version), "Version number should be the same!"
     # - model version
     assert out["model_version"].name == out["name"], "Model version name should be the same!"
-    assert str(out["model_version"].version) == str(
-        out["version"]
-    ), "Model version number should be the same!"
-    assert (
-        out["model_version"].run_id == model_version.run_id
-    ), "Model version run id should be the same!"
-    assert out["model_version"].aliases == [
-        alias
-    ], "Model version aliases should contain the given alias!"
+    assert str(out["model_version"].version) == str(out["version"]), (
+        "Model version number should be the same!"
+    )
+    assert out["model_version"].run_id == model_version.run_id, (
+        "Model version run id should be the same!"
+    )
+    assert out["model_version"].aliases == [alias], (
+        "Model version aliases should contain the given alias!"
+    )
     # - alerting service
     assert "Promotion Job Finished" in capsys.readouterr().out, "Alerting service should be called!"

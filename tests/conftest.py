@@ -13,6 +13,9 @@ import pytest
 from _pytest import logging as pl
 from agent_framework import Message
 from agent_framework.openai import OpenAIChatClient
+from mocogpt import GptServer, gpt_server
+from openai import OpenAI
+
 from autogen_team.core import schemas
 from autogen_team.data_access.adapters import datasets
 from autogen_team.evaluation import metrics
@@ -20,8 +23,6 @@ from autogen_team.infrastructure import services
 from autogen_team.infrastructure.utils import searchers, signers, splitters
 from autogen_team.models import entities as models
 from autogen_team.registry.adapters import mlflow_adapter as registries
-from mocogpt import GptServer, gpt_server
-from openai import OpenAI
 
 # %% COMPATIBILITY PATCH
 # agent-framework ALWAYS sends 'content' as a list of dicts: [{'type': 'text', 'text': '...'}]
@@ -29,7 +30,7 @@ from openai import OpenAI
 _orig_prepare = OpenAIChatClient._prepare_message_for_openai
 
 
-def _patched_prepare(self: OpenAIChatClient, message: Message) -> T.List[T.Dict[str, T.Any]]:
+def _patched_prepare(self: OpenAIChatClient, message: Message) -> list[dict[str, T.Any]]:
     res_list = _orig_prepare(self, message)
     for res in res_list:
         if (

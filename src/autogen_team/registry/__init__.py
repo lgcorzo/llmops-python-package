@@ -4,7 +4,7 @@ from .entities import ModelInfo, ModelVersion
 from .repositories import RegistryRepository
 
 __all__ = [
-    "ModelVersion",
     "ModelInfo",
+    "ModelVersion",
     "RegistryRepository",
 ]

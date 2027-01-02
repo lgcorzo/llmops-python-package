@@ -1,7 +1,5 @@
 """Scripts for the CLI application."""
 
-# ruff: noqa: E402
-
 
 # %% IMPORTS
 

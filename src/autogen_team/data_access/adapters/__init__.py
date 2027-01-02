@@ -11,11 +11,11 @@ from .datasets import (
 )
 
 __all__ = [
-    "Reader",
+    "Lineage",
     "ParquetReader",
+    "ParquetWriter",
+    "Reader",
     "ReaderKind",
     "Writer",
-    "ParquetWriter",
     "WriterKind",
-    "Lineage",
 ]

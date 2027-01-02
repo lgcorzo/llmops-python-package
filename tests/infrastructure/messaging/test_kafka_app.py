@@ -1,10 +1,12 @@
 import json
 import os
 import signal
-from typing import Any, Dict, Generator
+from collections.abc import Generator
+from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pytest
+from confluent_kafka import KafkaError
 
 # Assuming the code you provided is in a file named 'app.py'
 from autogen_team.infrastructure.messaging.kafka_app import (
@@ -14,13 +16,12 @@ from autogen_team.infrastructure.messaging.kafka_app import (
     PredictionResponse,
     app,
 )
-from confluent_kafka import KafkaError
 
 
 @pytest.fixture()
-def mock_kafka_service() -> (
-    Generator[tuple[FastAPIKafkaService, MagicMock, MagicMock, MagicMock, MagicMock], None, None]
-):
+def mock_kafka_service() -> Generator[
+    tuple[FastAPIKafkaService, MagicMock, MagicMock, MagicMock, MagicMock], None, None
+]:
     """Fixture to create a mocked FastAPIKafkaService."""
     with (
         patch("autogen_team.infrastructure.messaging.kafka_app.Producer") as MockProducer,
@@ -55,7 +56,7 @@ def mock_kafka_service() -> (
 
 def test_initialization(
     mock_kafka_service: tuple[
-        FastAPIKafkaService, MagicMock, MagicMock, MagicMock, MagicMock, Dict[str, Any]
+        FastAPIKafkaService, MagicMock, MagicMock, MagicMock, MagicMock, dict[str, Any]
     ],
 ) -> None:
     """Test FastAPIKafkaService initialization."""
@@ -95,7 +96,7 @@ def test_start_producer_failure(
     """Test start method when producer initialization fails."""
     service, MockProducer, *_ = mock_kafka_service
     MockProducer.side_effect = Exception("Producer failed")
-    with pytest.raises(Exception):
+    with pytest.raises(Exception, match="Producer failed"):
         service.start()
 
 
@@ -103,9 +104,9 @@ def test_start_consumer_failure(
     mock_kafka_service: tuple[FastAPIKafkaService, MagicMock, MagicMock, MagicMock, MagicMock],
 ) -> None:
     """Test start method when consumer initialization fails."""
-    service, MockProducer, MockConsumer, *_ = mock_kafka_service
+    service, _MockProducer, MockConsumer, *_ = mock_kafka_service
     MockConsumer.side_effect = Exception("Consumer failed")
-    with pytest.raises(Exception):
+    with pytest.raises(Exception, match="Consumer failed"):
         service.start()
 
 
@@ -416,9 +417,9 @@ def test_main_prediction_callback_numpy() -> None:
         mock_model.predict.return_value = mock_output
 
         from autogen_team.infrastructure.messaging.kafka_app import (
-            main,
-            PredictionRequest,
             InputsSchema,
+            PredictionRequest,
+            main,
         )
 
         with patch.object(InputsSchema, "check", side_effect=lambda x: x):
@@ -444,7 +445,7 @@ def test_main_prediction_callback_error() -> None:
         MockCustomLoader.return_value.load.return_value = mock_model
         mock_model.predict.side_effect = Exception("Predict failed")
 
-        from autogen_team.infrastructure.messaging.kafka_app import main, PredictionRequest
+        from autogen_team.infrastructure.messaging.kafka_app import PredictionRequest, main
 
         main()
 

@@ -1,7 +1,9 @@
-import pytest
+from collections.abc import Generator
 from pathlib import Path
-from typing import Generator
-from unittest.mock import MagicMock, patch, AsyncMock
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+
 from autogen_team.infrastructure.services.sandbox_service import (
     SandboxService,
 )

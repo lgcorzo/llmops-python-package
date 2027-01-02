@@ -11,7 +11,7 @@ import pydantic as pdt
 
 # %% TYPINGS
 
-Lineage: T.TypeAlias = lineage.PandasDataset
+type Lineage = lineage.PandasDataset
 
 # %% READERS
 

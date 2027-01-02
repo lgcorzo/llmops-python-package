@@ -20,24 +20,24 @@ from .splitters import (
 )
 
 __all__ = [
-    # Signers
-    "Signer",
-    "InferSigner",
-    "SignerKind",
-    "Signature",
-    # Splitters
-    "Splitter",
-    "TrainTestSplitter",
-    "TimeSeriesSplitter",
-    "SplitterKind",
-    "TrainTestSplits",
+    "CrossValidation",
+    "Grid",
+    "GridCVSearcher",
     "Index",
-    "TrainTestIndex",
+    "InferSigner",
+    "Results",
     # Searchers
     "Searcher",
-    "GridCVSearcher",
     "SearcherKind",
-    "Grid",
-    "Results",
-    "CrossValidation",
+    "Signature",
+    # Signers
+    "Signer",
+    "SignerKind",
+    # Splitters
+    "Splitter",
+    "SplitterKind",
+    "TimeSeriesSplitter",
+    "TrainTestIndex",
+    "TrainTestSplits",
+    "TrainTestSplitter",
 ]

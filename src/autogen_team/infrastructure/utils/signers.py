@@ -13,7 +13,7 @@ from autogen_team.core import schemas
 
 # %% TYPES
 
-Signature: T.TypeAlias = ms.ModelSignature
+type Signature = ms.ModelSignature
 
 # %% SIGNERS
 

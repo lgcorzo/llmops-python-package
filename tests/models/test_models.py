@@ -4,6 +4,7 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 from agent_framework.openai import OpenAIChatClient
+
 from autogen_team.core import schemas
 from autogen_team.models.entities import BaselineAutogenModel
 

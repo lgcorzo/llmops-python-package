@@ -12,7 +12,7 @@ def sample_goal() -> str:
 
 
 @pytest.fixture
-def sample_task() -> T.Dict[str, T.Any]:
+def sample_task() -> dict[str, T.Any]:
     """Return a sample task dict for execute_code tests."""
     return {
         "id": "task_1",
@@ -33,7 +33,7 @@ def sample_diff() -> str:
 
 
 @pytest.fixture
-def sample_changes() -> T.Dict[str, T.Any]:
+def sample_changes() -> dict[str, T.Any]:
     """Return sample file changes for run_tests tests."""
     return {
         "files_changed": [
