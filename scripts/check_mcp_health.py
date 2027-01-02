@@ -4,7 +4,7 @@ Verifies that the server starts and correctly registers all 6 tools.
 Does NOT execute tools that require network access.
 
 Usage:
-    poetry run python Scripts/check_mcp_health.py
+    poetry run python scripts/check_mcp_health.py
 """
 
 from __future__ import annotations

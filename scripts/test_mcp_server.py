@@ -4,7 +4,7 @@ This script starts the MCP server as a subprocess using stdio transport,
 connects as a client, and verifies tool listing and execution.
 
 Usage:
-    poetry run python Scripts/test_mcp_server.py
+    poetry run python scripts/test_mcp_server.py
 """
 
 from __future__ import annotations
