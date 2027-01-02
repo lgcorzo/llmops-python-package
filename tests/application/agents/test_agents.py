@@ -1,9 +1,11 @@
 """Tests for agents."""
 
-import pytest
 import typing as T
 from typing import Any
 from unittest.mock import MagicMock
+
+import pytest
+
 from autogen_team.application.agents.coder_agent import CoderAgent
 from autogen_team.application.agents.planner_agent import PlannerAgent
 from autogen_team.application.agents.reviewer_agent import ReviewerAgent

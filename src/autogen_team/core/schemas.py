@@ -34,7 +34,7 @@ class Schema(pa.DataFrameModel):
         strict: bool = True
 
     @classmethod
-    def check(cls: T.Type[TSchema], data: pd.DataFrame) -> papd.DataFrame[TSchema]:
+    def check(cls, data: pd.DataFrame) -> papd.DataFrame[T.Self]:
         """Check the dataframe with this schema.
 
         Args:
@@ -43,41 +43,41 @@ class Schema(pa.DataFrameModel):
         Returns:
             papd.DataFrame[TSchema]: validated dataframe.
         """
-        return T.cast(papd.DataFrame[TSchema], cls.validate(data))
+        return T.cast(papd.DataFrame[T.Self], cls.validate(data))
 
 
 class MetadataSchema(Schema):
     """Schema for metadata in outputs."""
 
-    timestamp: papd.Series[padt.String] = pa.Field()
-    model_version: papd.Series[padt.String] = pa.Field()
+    timestamp: papd.Series[str] = pa.Field()
+    model_version: papd.Series[str] = pa.Field()
 
 
 class InputsSchema(Schema):
     """Schema for validating large string inputs."""
 
-    input: papd.Series[padt.String] = pa.Field()
+    input: papd.Series[str] = pa.Field()
 
 
 class OutputsSchema(Schema):
     """Schema for structured JSON outputs."""
 
-    response: papd.Series[padt.String] = pa.Field()
-    metadata: papd.Series[padt.Object] = pa.Field()
+    response: papd.Series[str] = pa.Field()
+    metadata: papd.Series[T.Any] = pa.Field()
 
 
 class TargetsSchema(Schema):
     """Schema for the project target."""
 
-    input_target: papd.Series[padt.String] = pa.Field()
-    response: papd.Series[padt.String] = pa.Field()
+    input_target: papd.Series[str] = pa.Field()
+    response: papd.Series[str] = pa.Field()
 
 
 class SHAPValuesSchema(Schema):
     """Schema for SHAP values."""
 
-    sample: papd.Series[padt.String] = pa.Field()
-    explanation: papd.Series[padt.String] = pa.Field()
+    sample: papd.Series[str] = pa.Field()
+    explanation: papd.Series[str] = pa.Field()
     shap_value: papd.Series[padt.Float32] = pa.Field()
 
     class Config:
@@ -87,7 +87,7 @@ class SHAPValuesSchema(Schema):
 class FeatureImportancesSchema(Schema):
     """Schema for feature importances."""
 
-    feature: papd.Series[padt.String] = pa.Field()
+    feature: papd.Series[str] = pa.Field()
     importance: papd.Series[padt.Float32] = pa.Field()
 
 

@@ -44,11 +44,15 @@ class TrainingJob(base.Job):
     # Model
     model: models.ModelKind = pdt.Field(models.BaselineAutogenModel(), discriminator="KIND")
     # Metrics
-    metrics: metrics_.MetricsKind = [
-        metrics_.AutogenMetric(
-            name="AutogenMetric", metric_type="exact_match", greater_is_better=True
+    metrics: metrics_.MetricsKind = pdt.Field(
+        default_factory=lambda: list[metrics_.MetricKind](
+            [
+                metrics_.AutogenMetric(
+                    name="AutogenMetric", metric_type="exact_match", greater_is_better=True
+                )
+            ]
         )
-    ]
+    )
     # Splitter
     splitter: splitters.SplitterKind = pdt.Field(
         splitters.TrainTestSplitter(), discriminator="KIND"

@@ -1,8 +1,10 @@
 """Tests for Hatchet Service."""
 
-import pytest_mock as pm
 from typing import Any
 from unittest.mock import patch
+
+import pytest_mock as pm
+
 from autogen_team.infrastructure import services
 
 

@@ -1,12 +1,13 @@
-import pytest
-import pandas as pd
 import json
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import MagicMock, patch
 
+import pandas as pd
+import pytest
+
 from autogen_team.application.mcp.tools.plan_mission import plan_mission
-from autogen_team.infrastructure.services.alert_service import AlertsService
 from autogen_team.core import schemas
+from autogen_team.infrastructure.services.alert_service import AlertsService
 from autogen_team.models.repositories import ModelRepository
 from autogen_team.registry.repositories import RegistryRepository
 
@@ -20,7 +21,7 @@ async def test_plan_mission_missing_keys() -> None:
         mock_response.choices[0].message.content = json.dumps({"something": "else"})
         mock_ac.return_value = mock_response
 
-        result: Dict[str, Any] = await plan_mission("test goal")
+        result: dict[str, Any] = await plan_mission("test goal")
         assert "parallel_tasks" in result
         assert result["parallel_tasks"] == []
         assert result["goal"] == "test goal"
@@ -60,7 +61,6 @@ def test_abstract_repositories() -> None:
     class ConcreteModelRepo(ModelRepository):
         def save(self, model: Any, path: str) -> None:
             """Implementation of abstract save method."""
-            pass
 
         def load(self, path: str) -> Any:
             """Implementation of abstract load method."""
@@ -76,7 +76,6 @@ def test_abstract_repositories() -> None:
 
         def promote(self, name: str, version: str, stage: str) -> None:
             """Implementation of abstract promote method."""
-            pass
 
     repo2 = ConcreteRegistryRepo()
     assert repo2.register("name", "uri") is None

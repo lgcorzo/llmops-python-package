@@ -1,6 +1,7 @@
 # test_metrics.py
 
-from typing import Any, Dict, Iterator, List, Literal, Optional
+from collections.abc import Iterator
+from typing import Any, Literal
 from unittest.mock import MagicMock, patch
 
 import pandas as pd
@@ -102,10 +103,10 @@ class TestAutogenTextMetric:
     def test_score(
         self,
         metric_type: Literal["exact_match", "similarity", "length_ratio"],  # Key change
-        y_true: List[str],
-        y_pred: List[str],
+        y_true: list[str],
+        y_pred: list[str],
         expected: float,
-        threshold: Optional[float],
+        threshold: float | None,
     ) -> None:
         # Mock targets and outputs
         targets = MagicMock()
@@ -159,7 +160,7 @@ class TestAutogenConversationMetric:
     )
     def test_score(
         self,
-        metadata: List[Dict[str, Any]],
+        metadata: list[dict[str, Any]],
         check_term: bool,
         check_err: bool,
         expected: float,

@@ -1,5 +1,3 @@
-from typing import List
-
 from autogen_team.infrastructure.client.mcp_client import MCPClient
 from autogen_team.infrastructure.messaging.a2a_protocol import ReviewResult
 
@@ -13,7 +11,7 @@ class ReviewerAgent:
     def __init__(self) -> None:
         self.client = MCPClient()
 
-    async def review_changes(self, mission_id: str, file_changes: List[str]) -> ReviewResult:
+    async def review_changes(self, mission_id: str, file_changes: list[str]) -> ReviewResult:
         """
         Calls the `security_review` tool via MCP.
         """

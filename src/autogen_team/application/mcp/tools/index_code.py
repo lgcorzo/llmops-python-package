@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import typing as T
 
-from loguru import logger
-
 import httpx
+from loguru import logger
 
 from autogen_team.infrastructure.io.osvariables import Env
 
@@ -14,8 +13,8 @@ from autogen_team.infrastructure.io.osvariables import Env
 async def index_code(
     file_path: str,
     content: str,
-    metadata: T.Dict[str, T.Any] | None = None,
-) -> T.Dict[str, T.Any]:
+    metadata: dict[str, T.Any] | None = None,
+) -> dict[str, T.Any]:
     """Index a code file into R2R knowledge graph for future retrieval.
 
     Args:

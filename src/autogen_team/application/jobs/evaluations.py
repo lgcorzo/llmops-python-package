@@ -3,7 +3,6 @@
 # %% IMPORTS
 
 import typing as T
-from typing import Dict, List
 
 import mlflow
 import pandas as pd
@@ -44,19 +43,23 @@ class EvaluationsJob(base.Job):
     targets: datasets.ReaderKind = pdt.Field(..., discriminator="KIND")
     # Model
     model_type: str = "question-answering"
-    alias_or_version: T.Union[str, int] = "Champion"
+    alias_or_version: str | int = "Champion"
     # Metrics
-    metrics: List[metrics_.AutogenMetric] = [
-        metrics_.AutogenMetric(
-            name="AutogenMetric", metric_type="exact_match", greater_is_better=True
-        )
-    ]
+    metrics: list[metrics_.AutogenMetric] = pdt.Field(
+        default_factory=lambda: [
+            metrics_.AutogenMetric(
+                name="AutogenMetric", metric_type="exact_match", greater_is_better=True
+            )
+        ]
+    )
     # Evaluators
-    evaluators: List[str] = ["default"]
+    evaluators: list[str] = pdt.Field(default_factory=lambda: ["default"])
     # Thresholds
-    thresholds: Dict[str, metrics_.Threshold] = {
-        "exact_match": metrics_.Threshold(threshold=0.5, greater_is_better=True)
-    }
+    thresholds: dict[str, metrics_.Threshold] = pdt.Field(
+        default_factory=lambda: {
+            "exact_match": metrics_.Threshold(threshold=0.5, greater_is_better=True)
+        }
+    )
 
     def run(self) -> base.Locals:
         # services

@@ -7,11 +7,12 @@ import typing as T
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+
 from autogen_team.application.mcp.tools.execute_code import execute_code
 
 
 @pytest.mark.asyncio
-async def test_execute_code_valid_task(sample_task: T.Dict[str, T.Any], tmp_path: str) -> None:
+async def test_execute_code_valid_task(sample_task: dict[str, T.Any], tmp_path: str) -> None:
     """Test execute_code generates valid Python files."""
     mock_response = MagicMock()
     mock_response.choices = [MagicMock()]
@@ -37,7 +38,7 @@ async def test_execute_code_valid_task(sample_task: T.Dict[str, T.Any], tmp_path
 
 
 @pytest.mark.asyncio
-async def test_execute_code_syntax_error(sample_task: T.Dict[str, T.Any], tmp_path: str) -> None:
+async def test_execute_code_syntax_error(sample_task: dict[str, T.Any], tmp_path: str) -> None:
     """Test execute_code detects Python syntax errors."""
     mock_response = MagicMock()
     mock_response.choices = [MagicMock()]
@@ -63,7 +64,7 @@ async def test_execute_code_syntax_error(sample_task: T.Dict[str, T.Any], tmp_pa
 
 @pytest.mark.asyncio
 async def test_execute_code_malformed_response(
-    sample_task: T.Dict[str, T.Any], tmp_path: str
+    sample_task: dict[str, T.Any], tmp_path: str
 ) -> None:
     """Test execute_code handles malformed LLM response."""
     mock_response = MagicMock()
@@ -79,7 +80,7 @@ async def test_execute_code_malformed_response(
 
 
 @pytest.mark.asyncio
-async def test_execute_code_path_traversal(sample_task: T.Dict[str, T.Any], tmp_path: str) -> None:
+async def test_execute_code_path_traversal(sample_task: dict[str, T.Any], tmp_path: str) -> None:
     """Test execute_code prevents path traversal."""
     mock_response = MagicMock()
     mock_response.choices = [MagicMock()]

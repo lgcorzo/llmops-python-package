@@ -1,15 +1,15 @@
-from typing import Dict, Type
+from typing import ClassVar, Self
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Singleton(object):
-    _instances: Dict[Type["Singleton"], "Singleton"] = {}
+class Singleton:
+    _instances: ClassVar[dict[type["Singleton"], "Singleton"]] = {}
 
-    def __new__(cls: Type["Singleton"], *args: object, **kwargs: object) -> "Singleton":
+    def __new__(cls, *args: object, **kwargs: object) -> Self:
         if cls not in cls._instances:
             cls._instances[cls] = super().__new__(cls, *args, **kwargs)  # Corrected super() call
-        return cls._instances[cls]
+        return cls._instances[cls]  # type: ignore[return-value]
 
 
 class Env(Singleton, BaseSettings):

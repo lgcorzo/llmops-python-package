@@ -24,7 +24,7 @@ class AlertsService(Service):
                 notification.notify(
                     title=title, message=message, app_name=self.app_name, timeout=self.timeout
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001
                 print(
                     f"[{self.app_name}] {title}: {message} (Notification ignored: No usable implementation)"
                 )

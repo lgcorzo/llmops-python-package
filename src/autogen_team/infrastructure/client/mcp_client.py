@@ -2,11 +2,12 @@
 
 import json
 import os
-from typing import Any, Dict, Optional
+from typing import Any
 
-from autogen_team.infrastructure.io.osvariables import Env
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
+from autogen_team.infrastructure.io.osvariables import Env
 
 
 class MCPClient:
@@ -15,7 +16,7 @@ class MCPClient:
     def __init__(self) -> None:
         """Initialize the MCP Client."""
         self.env = Env()
-        self.session: Optional[ClientSession] = None
+        self.session: ClientSession | None = None
         self._exit_stack = None
 
     async def connect(self) -> None:
@@ -40,7 +41,7 @@ class MCPClient:
         if hasattr(self, "_client_context"):
             await self._client_context.__aexit__(None, None, None)
 
-    async def call_tool(self, name: str, arguments: Dict[str, Any]) -> Any:
+    async def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
         """Call a tool on the MCP Server.
 
         Args:

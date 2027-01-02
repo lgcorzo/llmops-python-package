@@ -11,4 +11,3 @@ class DatasetRepository(ABC):
     @abstractmethod
     def read(self) -> pd.DataFrame:
         """Read dataset into DataFrame."""
-        pass

@@ -1,8 +1,10 @@
 """Tests for Hatchet Inference Job."""
 
+from unittest.mock import patch
+
 import pytest
 import pytest_mock as pm
-from unittest.mock import patch
+
 from autogen_team.application.jobs.hatchet_inference import HatchetInferenceJob
 from autogen_team.data_access.adapters import datasets
 from autogen_team.infrastructure import services
@@ -86,9 +88,8 @@ def test_hatchet_inference_job_failure(
     with patch(
         "autogen_team.infrastructure.services.alert_service.AlertsService.notify"
     ) as mock_notify:
-        with pytest.raises(Exception, match="Hatchet error"):
-            with job as runner:
-                runner.run()
+        with pytest.raises(Exception, match="Hatchet error"), job as runner:
+            runner.run()
 
         # Verify alerts was notified
         mock_notify.assert_called_with(

@@ -6,15 +6,14 @@ import json
 import re
 import typing as T
 
-from loguru import logger
-
 import httpx
 import litellm
+from loguru import logger
 
 from autogen_team.infrastructure.services.mcp_service import MCPService
 
 # OWASP Top 10 pattern matchers (simplified regex patterns)
-OWASP_PATTERNS: T.List[T.Dict[str, str]] = [
+OWASP_PATTERNS: list[dict[str, str]] = [
     {
         "rule": "A03:Injection - SQL",
         "pattern": r"""(?:execute|cursor\.execute|raw\s*\()\s*\(?.*?[\"'].*?%s|format\(|f[\"']""",
@@ -60,7 +59,7 @@ OWASP_PATTERNS: T.List[T.Dict[str, str]] = [
 ]
 
 
-def _scan_owasp_patterns(diff: str) -> T.List[T.Dict[str, str]]:
+def _scan_owasp_patterns(diff: str) -> list[dict[str, str]]:
     """Scan diff against OWASP patterns.
 
     Args:
@@ -69,7 +68,7 @@ def _scan_owasp_patterns(diff: str) -> T.List[T.Dict[str, str]]:
     Returns:
         List of findings dicts with rule, severity, location, description.
     """
-    findings: T.List[T.Dict[str, str]] = []
+    findings: list[dict[str, str]] = []
     lines = diff.split("\n")
 
     for i, line in enumerate(lines, start=1):
@@ -93,7 +92,7 @@ def _scan_owasp_patterns(diff: str) -> T.List[T.Dict[str, str]]:
     return findings
 
 
-async def _query_r2r_security(diff: str, r2r_base_url: str) -> T.List[T.Dict[str, T.Any]]:
+async def _query_r2r_security(diff: str, r2r_base_url: str) -> list[dict[str, T.Any]]:
     """Query R2R RAG for security best practices relevant to the diff.
 
     Args:
@@ -118,14 +117,14 @@ async def _query_r2r_security(diff: str, r2r_base_url: str) -> T.List[T.Dict[str
             data = response.json()
             results = data.get("results", {})
             return T.cast(
-                T.List[T.Dict[str, T.Any]],
+                list[dict[str, T.Any]],
                 results.get("chunk_search_results", []),
             )
-    except (httpx.HTTPError, Exception):
+    except (httpx.HTTPError, Exception):  # noqa: BLE001
         return []
 
 
-async def security_review(diff: str) -> T.Dict[str, T.Any]:
+async def security_review(diff: str) -> dict[str, T.Any]:
     """Analyze code diffs against OWASP patterns and R2R RAG security knowledge.
 
     Args:
@@ -181,7 +180,7 @@ async def security_review(diff: str) -> T.Dict[str, T.Any]:
         additional = llm_result.get("additional_findings", [])
         all_findings = owasp_findings + additional
         verdict = llm_result.get("verdict", "approved")
-    except (json.JSONDecodeError, Exception) as e:
+    except (json.JSONDecodeError, Exception) as e:  # noqa: BLE001
         logger.exception(f"Error in security_review tool: {e}")
         all_findings = owasp_findings
         verdict = "rejected" if any(f["severity"] == "high" for f in owasp_findings) else "approved"

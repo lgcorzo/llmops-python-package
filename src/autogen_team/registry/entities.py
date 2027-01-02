@@ -1,7 +1,6 @@
 """Registry Domain Entities."""
 
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -19,4 +18,4 @@ class ModelInfo:
     """Represents model metadata."""
 
     model_uri: str
-    run_id: Optional[str] = None
+    run_id: str | None = None

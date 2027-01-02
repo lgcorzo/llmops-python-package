@@ -28,7 +28,7 @@ class SandboxExecutionResult:
         exit_code: int,
         stdout: str,
         stderr: str,
-        artifacts: T.List[str] | None = None,
+        artifacts: list[str] | None = None,
     ):
         self.exit_code = exit_code
         self.stdout = stdout
@@ -41,12 +41,12 @@ class SandboxService:
 
     def __init__(self, use_e2b_fallback: bool = True):
         self.use_e2b_fallback = use_e2b_fallback
-        self.active_sandboxes: T.Dict[str, T.Any] = {}
+        self.active_sandboxes: dict[str, T.Any] = {}
         self._execution_timeout = int(os.getenv("SANDBOX_TIMEOUT_SECONDS", "300"))
 
     async def create_sandbox(
         self,
-        metadata: T.Dict[str, T.Any] | None = None,
+        metadata: dict[str, T.Any] | None = None,
     ) -> str:
         """Create a new sandbox instance.
 
@@ -66,7 +66,7 @@ class SandboxService:
                 self.active_sandboxes[sandbox_id] = sandbox
                 logger.info(f"Successfully created E2B sandbox for {sandbox_id}")
                 return sandbox_id
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 logger.error(f"Failed to create E2B sandbox: {e}")
                 raise RuntimeError(f"Sandbox creation failed: {e}")
 

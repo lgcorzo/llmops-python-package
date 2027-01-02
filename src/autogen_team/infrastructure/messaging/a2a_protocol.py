@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -9,9 +9,7 @@ class MissionStart(BaseModel):
     mission_id: str = Field(..., description="Unique identifier for the mission")
     goal: str = Field(..., description="High-level goal description")
     repository_path: str = Field(..., description="Path to the repository to modify")
-    context: Optional[Dict[str, Any]] = Field(
-        default_factory=dict, description="Additional context"
-    )
+    context: dict[str, Any] | None = Field(default_factory=dict, description="Additional context")
 
 
 class TaskAssignment(BaseModel):
@@ -20,8 +18,8 @@ class TaskAssignment(BaseModel):
     task_id: str
     mission_id: str
     description: str
-    relevant_files: List[str]
-    constraints: Optional[str] = None
+    relevant_files: list[str]
+    constraints: str | None = None
 
 
 class TaskResult(BaseModel):
@@ -30,9 +28,9 @@ class TaskResult(BaseModel):
     task_id: str
     mission_id: str
     status: str = Field(..., pattern="^(completed|failed)$")
-    diff: Optional[str] = None
-    file_changes: List[str] = Field(default_factory=list)
-    error_message: Optional[str] = None
+    diff: str | None = None
+    file_changes: list[str] = Field(default_factory=list)
+    error_message: str | None = None
 
 
 class ReviewResult(BaseModel):
@@ -40,5 +38,5 @@ class ReviewResult(BaseModel):
 
     mission_id: str
     approved: bool
-    comments: List[str]
-    suggested_changes: Optional[str] = None
+    comments: list[str]
+    suggested_changes: str | None = None

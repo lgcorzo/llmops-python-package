@@ -1,8 +1,10 @@
 """Tests for MCPService."""
 
-import pytest
-import httpx
 from unittest.mock import MagicMock, patch
+
+import httpx
+import pytest
+
 from autogen_team.infrastructure.services.mcp_service import MCPService
 
 
@@ -89,6 +91,8 @@ def test_mcp_service_r2r_client_property(mcp_service: MCPService) -> None:
 def test_mcp_service_r2r_client_failure() -> None:
     """Test r2r_client property raises error if start fails (line 82)."""
     service = MCPService()
-    with patch("autogen_team.infrastructure.services.mcp_service.MCPService.start"):
-        with pytest.raises(RuntimeError, match="R2R client failed to initialize"):
-            _ = service.r2r_client
+    with (
+        patch("autogen_team.infrastructure.services.mcp_service.MCPService.start"),
+        pytest.raises(RuntimeError, match="R2R client failed to initialize"),
+    ):
+        _ = service.r2r_client

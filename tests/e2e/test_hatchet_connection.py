@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any
 
 import pytest
 from hatchet_sdk import Context, Hatchet
@@ -12,7 +12,7 @@ def test_hatchet_connection() -> None:
         test_workflow = hatchet.workflow(name="test", on_events=["test-event"])
 
         @test_workflow.task()
-        def test_task_fn(test_input: Any, context: Context) -> Dict[str, str]:
+        def test_task_fn(test_input: Any, context: Context) -> dict[str, str]:
             return {"status": "success"}
 
         worker = hatchet.worker("test-worker")
@@ -24,5 +24,5 @@ def test_hatchet_connection() -> None:
         pytest.skip(
             "Hatchet SDK exited (likely due to missing/invalid credentials or unreachable server)"
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         pytest.skip(f"Hatchet connection failed: {e}")

@@ -3,6 +3,7 @@ import os
 import threading
 
 import pytest
+
 from autogen_team.application.workflows.autonomous_mission import (
     autonomous_mission_workflow,
     develop_task_workflow,
@@ -39,7 +40,7 @@ async def test_autonomous_mission_workflow() -> None:
             "AutonomousMissionWorkflow", mission_input
         )
         print(f"Workflow triggered: {workflow_run_id}")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"Caught error (Hatchet instance likely not running): {e}")
         print("Workflow registration succeeded, skipping execution verification.")
         return

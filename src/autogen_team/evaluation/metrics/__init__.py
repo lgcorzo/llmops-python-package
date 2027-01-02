@@ -11,11 +11,11 @@ from .metrics import (
 )
 
 __all__ = [
-    "Metric",
-    "AutogenMetric",
     "AutogenConversationMetric",
+    "AutogenMetric",
+    "Metric",
     "MetricKind",
     "MetricsKind",
-    "Threshold",
     "MlflowModelValidationFailedException",
+    "Threshold",
 ]

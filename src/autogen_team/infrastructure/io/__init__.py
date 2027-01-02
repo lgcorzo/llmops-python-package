@@ -9,9 +9,9 @@ from .configs import (
 from .osvariables import Env
 
 __all__ = [
+    "Env",
+    "merge_configs",
     "parse_file",
     "parse_string",
-    "merge_configs",
     "to_object",
-    "Env",
 ]

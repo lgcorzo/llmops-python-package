@@ -10,8 +10,8 @@ from .entities import (
 )
 
 __all__ = [
-    "Model",
     "BaselineAutogenModel",
+    "Model",
     "ModelKind",
     "ParamKey",
     "ParamValue",

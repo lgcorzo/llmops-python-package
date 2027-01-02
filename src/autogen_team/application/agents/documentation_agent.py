@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any
 
 from autogen_team.infrastructure.client.mcp_client import MCPClient
 
@@ -13,8 +13,8 @@ class DocumentationAgent:
         self.client = MCPClient()
 
     async def generate_docs(
-        self, mission_id: str, mission_context: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, mission_id: str, mission_context: dict[str, Any]
+    ) -> dict[str, Any]:
         """
         Calls the `generate_mission_docs` tool via MCP.
         """
@@ -28,6 +28,6 @@ class DocumentationAgent:
             )
             import typing
 
-            return typing.cast(Dict[str, Any], result)
+            return typing.cast(dict[str, Any], result)
         finally:
             await self.client.disconnect()

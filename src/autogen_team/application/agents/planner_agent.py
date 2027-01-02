@@ -1,4 +1,4 @@
-from typing import Any, Dict, cast
+from typing import Any, cast
 
 from autogen_team.infrastructure.client.mcp_client import MCPClient
 
@@ -12,7 +12,7 @@ class PlannerAgent:
     def __init__(self) -> None:
         self.client = MCPClient()
 
-    async def create_plan(self, goal: str, repository_path: str) -> Dict[str, Any]:
+    async def create_plan(self, goal: str, repository_path: str) -> dict[str, Any]:
         """
         Calls the `plan_mission` tool via MCP.
         """
@@ -21,6 +21,6 @@ class PlannerAgent:
         try:
             await self.client.connect()
             result = await self.client.call_tool("plan_mission", {"goal": goal})
-            return cast(Dict[str, Any], result)
+            return cast(dict[str, Any], result)
         finally:
             await self.client.disconnect()
